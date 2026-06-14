@@ -4,4 +4,4 @@ generate_report.js
 # Bỏ qua các file hệ thống (nếu có)
 .DS_Store
 .vscode/
-node_modules/
+node_modules/WORKFLOW.md
