@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebNIC API Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar điều hướng -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-server"></i>
+                <span>WebNIC OTE</span>
+            </div>
+            <ul class="sidebar-menu">
+                <!-- Group Contact -->
+                <li class="menu-group" data-group="contact">
+                    <div class="group-header">
+                        <i class="fa-solid fa-address-book"></i>
+                        <span>Contact</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="contact">Create Contact <span class="badge badge-post">POST</span></li>
+                        <li data-module="queryContact">Query Contact Info <span class="badge badge-get">GET</span></li>
+                        <li data-module="modifyContact">Modify Contact <span class="badge badge-post">POST</span></li>
+                        <li data-module="deleteContact">Delete Contact <span class="badge badge-delete">DEL</span></li>
+                        <li data-module="createContactAtRegistry">Create Contact at Registry <span class="badge badge-post">POST</span></li>
+                        <li data-module="modifyAtSystem">Modify Contact at Local System only <span class="badge badge-post">POST</span></li>
+                        <li data-module="modifyAtRegistry">Modify Contact at Registry <span class="badge badge-post">POST</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Registrant -->
+                <li class="menu-group" data-group="registrant">
+                    <div class="group-header">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span>Registrant</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="registrant" data-sub="create">Create Registrant Account <span class="badge badge-post">POST</span></li>
+                        <li data-module="registrant" data-sub="list">Get Registrant Account List <span class="badge badge-get">GET</span></li>
+                        <li data-module="registrant" data-sub="sendLogin">Send Login Info <span class="badge badge-post">POST</span></li>
+                        <li data-module="registrant" data-sub="batch">Update Registrant User by Domain List <span class="badge badge-post" style="background-color: var(--accent); color: var(--bg-sidebar);">PUT</span></li>
+                        <li data-module="registrant" data-sub="modify">Modify Registrant Account <span class="badge badge-post" style="background-color: var(--accent); color: var(--bg-sidebar);">PUT</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Domain Host -->
+                <li class="menu-group" data-group="domainHost">
+                    <div class="group-header">
+                        <i class="fa-solid fa-server"></i>
+                        <span>Domain Host</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="domainHost" data-sub="check">Check Host <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainHost" data-sub="info">Get Host Info <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainHost" data-sub="modify">Modify Host <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainHost" data-sub="list">Get Host List (Pagination) <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainHost" data-sub="create">Create Host By Extension <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainHost" data-sub="delete">Delete Host By Extension <span class="badge badge-delete">DEL</span></li>
+                        <li data-module="domainHost" data-sub="registries">Get Host Registered Registries <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainHost" data-sub="linkedDomains">Get Host linked Domain List <span class="badge badge-post">POST</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Domain DNSSEC -->
+                <li class="menu-group" data-group="domainDnssec">
+                    <div class="group-header">
+                        <i class="fa-solid fa-fingerprint"></i>
+                        <span>Domain DNSSEC</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="domainDnssec" data-sub="checkDnssec">Check DNSSEC Supported <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainDnssec" data-sub="getDnssec">Get DNSSEC Info <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainDnssec" data-sub="updateDnssec">Update DNSSEC <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainDnssec" data-sub="deleteDnssec">Delete DNSSEC <span class="badge badge-delete">DEL</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Domain Transfer -->
+                <li class="menu-group" data-group="domainTransfer">
+                    <div class="group-header">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Domain Transfer</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="domainTransfer" data-sub="queryType">Query Transfer Type <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainTransfer" data-sub="submitReseller">Submit Reseller Transfer <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainTransfer" data-sub="submitRegistrar">Submit Registrar Transfer In <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainTransfer" data-sub="getTransIn">Get Registrar Transfer In Status <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainTransfer" data-sub="getTransAway">Get Registrar Transfer Away Status <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainTransfer" data-sub="updateRegistrar">Update Registrar Transfer Away Status <span class="badge badge-post" style="background-color: var(--accent); color: var(--bg-sidebar);">PUT</span></li>
+                        <li data-module="domainTransfer" data-sub="resellerStatus">Get Reseller Transfer Status <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainTransfer" data-sub="updateReseller">Update Reseller Transfer Away Status <span class="badge badge-post" style="background-color: var(--accent); color: var(--bg-sidebar);">PUT</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Pending Order -->
+                <li class="menu-group" data-group="pendingOrder">
+                    <div class="group-header">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>Pending Order</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="domainMisc" data-sub="pendingInfo">Get Pending Order Info <span class="badge badge-get">GET</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Domain Action Log -->
+                <li class="menu-group" data-group="actionLog">
+                    <div class="group-header">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <span>Domain Action Log</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="domainMisc" data-sub="actionLog">Get Domain Action Log Info <span class="badge badge-get">GET</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Registry Program -->
+                <li class="menu-group" data-group="registryProgram">
+                    <div class="group-header">
+                        <i class="fa-solid fa-handshake"></i>
+                        <span>Registry Program</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="domainMisc" data-sub="bundleHk">Bundle HK Domain <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainMisc" data-sub="checkTwFree">Check Free TW Domain Eligibility <span class="badge badge-post">POST</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Domain Broker -->
+                <li class="menu-group" data-group="domainBroker">
+                    <div class="group-header">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Domain Broker</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="domainMisc" data-sub="domainBroker">Initiate Domain Broker <span class="badge badge-post">POST</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Secondhand Domain -->
+                <li class="menu-group" data-group="secondhandDomain">
+                    <div class="group-header">
+                        <i class="fa-solid fa-recycle"></i>
+                        <span>Secondhand Domain</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="domainMisc" data-sub="secondhandDomain">Insert Secondhand Domain <span class="badge badge-post">POST</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Bulk Request -->
+                <li class="menu-group" data-group="bulkRequest">
+                    <div class="group-header">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span>Bulk Request</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="domainMisc" data-sub="bulkReg">Bulk Domain Registration <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainMisc" data-sub="bulkRenew">Bulk Domain Renewal <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainMisc" data-sub="bulkContact">Bulk Replace Contact <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainMisc" data-sub="bulkOverview">Get Bulk Report Overview <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainMisc" data-sub="bulkDetails">Get Bulk Report Details <span class="badge badge-post">POST</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Domain Product -->
+                <li class="menu-group" data-group="domainProduct">
+                    <div class="group-header">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>Domain Product</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="domainProduct" data-sub="price">Get Extension Price <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainProduct" data-sub="promo">Get Extensions Promo Pricing <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainProduct" data-sub="smart">Smart Query by TLDs <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainProduct" data-sub="exts">Get Domain Extensions <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainProduct" data-sub="ruleRg">Get Extensions Rule (RG) <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainProduct" data-sub="ruleTf">Get Extensions Rule (TF) <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainProduct" data-sub="ruleGrace">Get Extensions Rule (GRACE) <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainProduct" data-sub="ruleDoc">Get Extensions Rule (DOC) <span class="badge badge-get">GET</span></li>
+                        <li data-module="domainProduct" data-sub="suspend">Suspend Domain <span class="badge badge-post">POST</span></li>
+                        <li data-module="domainProduct" data-sub="suspendStatus">Get Domain Suspend Status <span class="badge badge-get">GET</span></li>
+                    </ul>
+                </li>
+
+                <!-- Group Domain -->
+                <li class="menu-group" data-group="domain">
+                    <div class="group-header">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Domain</span>
+                        <i class="fa-solid fa-chevron-right caret"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li data-module="domain" data-sub="checkPattern">Check Domain Pattern <span class="badge badge-get">GET</span></li>
+                        <li data-module="domain" data-sub="query">Query Domain <span class="badge badge-get">GET</span></li>
+                        <li data-module="domain" data-sub="count">Count Total Domains <span class="badge badge-get">GET</span></li>
+                        <li data-module="domain" data-sub="info">Get Domain Info <span class="badge badge-get">GET</span></li>
+                        <li data-module="domain" data-sub="whois">Get Universal WHOIS Information <span class="badge badge-get">GET</span></li>
+                        <li data-module="domain" data-sub="updateStatus">Update Domain Status <span class="badge badge-post" style="background-color: var(--accent); color: var(--bg-sidebar);">PUT</span></li>
+                        <li data-module="domain" data-sub="defaultNs">Get WebNIC Default Nameservers <span class="badge badge-get">GET</span></li>
+                        <li data-module="domain" data-sub="updateNs">Update Domain Nameserver <span class="badge badge-post" style="background-color: var(--accent); color: var(--bg-sidebar);">PUT</span></li>
+                        <li data-module="domain" data-sub="toggleWhois">Toggle Whois Privacy <span class="badge badge-post" style="background-color: var(--accent); color: var(--bg-sidebar);">PUT</span></li>
+                        <li data-module="domain" data-sub="toggleProxy">Toggle Proxy Subscription <span class="badge badge-post" style="background-color: var(--accent); color: var(--bg-sidebar);">PUT</span></li>
+                        <li data-module="domainRegister" data-sub="register">Register Domain <span class="badge badge-post">POST</span></li>
+                        <li data-module="domain" data-sub="renew">Renew Domain <span class="badge badge-post">POST</span></li>
+                        <li data-module="domain" data-sub="restore">Restore Domain <span class="badge badge-post">POST</span></li>
+                        <li data-module="domain" data-sub="delete">Delete Domain <span class="badge badge-delete">DEL</span></li>
+                        <li data-module="domain" data-sub="resendVerify">Resend Domain Verification Email <span class="badge badge-post">POST</span></li>
+                        <li data-module="domain" data-sub="downloadCert">Download Certificate <span class="badge badge-get">GET</span></li>
+                        <li data-module="domain" data-sub="resetAuth">Reset Authorization Information <span class="badge badge-post">POST</span></li>
+                        <li data-module="domain" data-sub="sendAuth">Send Authorization Information <span class="badge badge-post">POST</span></li>
+                        <li data-module="domain" data-sub="uploadDoc">Upload Verification Document <span class="badge badge-post">POST</span></li>
+                        <li data-module="domain" data-sub="stats">Get Domain Statistics <span class="badge badge-get">GET</span></li>
+                        <li data-module="domain" data-sub="topAvailable">Get Top Domain Available List <span class="badge badge-get">GET</span></li>
+                    </ul>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Nội dung chính -->
+        <main class="main-layout">
+            <header class="top-bar">
+                <div class="auth-section">
+                    <div class="form-group floating" style="flex: 1; margin-top: 0; margin-bottom: 0;">
+                        <input type="text" id="token" placeholder=" ">
+                        <label><i class="fa-solid fa-key"></i> Paste Bearer Token here to get started...</label>
+                    </div>
+                </div>
+            </header>
+
+            <section id="main-content" class="content-viewport">
+                <!-- Nội dung từ Module sẽ được render vào đây -->
+            </section>
+
+            <!-- Khung kết quả cố định bên dưới -->
+            <footer class="result-area">
+                <div class="result-header">
+                    <span><i class="fa-solid fa-terminal"></i> Response Console</span>
+                    <button class="btn-clear" onclick="document.getElementById('responseOutput').innerText = 'Console cleared.'">Clear</button>
+                </div>
+                <div class="response-container">
+                    <pre id="responseOutput">Prepare to send request...</pre>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modal Popup hiển thị Code Snippet -->
+    <div id="codeModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-code"></i> Request Review</h3>
+                <button class="btn-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Request Details:</p>
+                <div class="code-wrapper">
+                    <pre><code id="codeSnippet"></code></pre>
+                    <button class="btn-copy" id="copyCode" title="Copy mã"><i class="fa-solid fa-copy"></i></button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelSend">Cancel</button>
+                <button class="btn btn-primary" id="confirmSend">Confirm & Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
